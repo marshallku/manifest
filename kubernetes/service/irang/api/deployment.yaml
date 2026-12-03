@@ -22,7 +22,7 @@ spec:
       # the api container and keeps it running. Mirrors irang-dev wiring.
       initContainers:
         - name: kagi-serve
-          image: ghcr.io/marshallku/kagi:38cf040dbef4cc82137abcabf1983dab3db072d9
+          image: ghcr.io/marshallku/kagi:36782dd806118ca10496dc874bb5f2ed9828f879
           restartPolicy: Always
           args:
             - "serve"

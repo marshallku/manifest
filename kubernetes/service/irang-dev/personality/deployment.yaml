@@ -24,7 +24,7 @@ spec:
       # Auth secrets are reused from irang-secret (same Kagi account as irang-api).
       initContainers:
         - name: kagi-serve
-          image: ghcr.io/marshallku/kagi:38cf040dbef4cc82137abcabf1983dab3db072d9
+          image: ghcr.io/marshallku/kagi:36782dd806118ca10496dc874bb5f2ed9828f879
           restartPolicy: Always
           args:
             - "serve"

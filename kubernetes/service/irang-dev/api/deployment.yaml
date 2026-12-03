@@ -24,7 +24,7 @@ spec:
       # the AI panel goes 503 for the lifetime of the pod.
       initContainers:
         - name: kagi-serve
-          image: ghcr.io/marshallku/kagi:83c2fa8243a1bea20599b14b9386c3f185545cf5
+          image: ghcr.io/marshallku/kagi:36782dd806118ca10496dc874bb5f2ed9828f879
           restartPolicy: Always
           args:
             - "serve"
