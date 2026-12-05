@@ -15,7 +15,11 @@ surfaces:
     env:
       - name: MAAR_LOG
         value: info
-    secretEnv: [DATABASE_URL, MAAR_ADMIN_TOKEN]
+      # Claude for the AI routes through llm-bridge on the Mac mini (the operator's subscription; family beta).
+      # Its token and pinned certificate are sealed by ../../service/maar/seal-bridge.sh.
+      - name: MAAR_AI_BRIDGE_URL
+        value: https://10.10.0.50:8941
+    secretEnv: [DATABASE_URL, MAAR_ADMIN_TOKEN, MAAR_AI_BRIDGE_TOKEN, MAAR_AI_BRIDGE_CERT]
     resources:
       requests: { cpu: 10m, memory: 32Mi }
       limits: { memory: 128Mi }

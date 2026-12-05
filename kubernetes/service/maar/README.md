@@ -11,7 +11,7 @@ kubectl apply -f kubernetes/service/maar/
 
 | Secret | Why |
 | --- | --- |
-| `maar-secret` | `DATABASE_URL` for the `maar` database on the shared Postgres (`sslmode=disable`); `MAAR_ADMIN_TOKEN` for the content admin routes |
+| `maar-secret` | `DATABASE_URL` for the `maar` database on the shared Postgres (`sslmode=disable`); `MAAR_ADMIN_TOKEN` for the content admin routes; `MAAR_AI_BRIDGE_TOKEN`/`_CERT` for Claude through llm-bridge |
 | `ghcr-secret` | `ghcr.io/marshallku/maar-api` is a private package; cloned from `dash` |
 
 ## maar-secret
@@ -42,6 +42,15 @@ pod cannot start (the old one keeps serving).
 [`seal-anthropic.sh`](./seal-anthropic.sh) yourself (hidden prompt → kubeseal, merged into `sealed-secret.yaml` and
 applied), check the key name is listed, *then* add `ANTHROPIC_API_KEY` to `secretEnv` in `../../apps/maar/values.yaml`
 and commit both (the same secret-first order as `MAAR_ADMIN_TOKEN`).
+
+## MAAR_AI_BRIDGE_TOKEN, MAAR_AI_BRIDGE_CERT
+
+For the family beta the AI routes use llm-bridge on the Mac mini (`https://10.10.0.50:8941`, the operator's Claude
+subscription) instead of `ANTHROPIC_API_KEY`; when both are set the bridge wins. [`seal-bridge.sh`](./seal-bridge.sh)
+runs on the Mac mini and seals the bridge's bearer token (file → kubeseal, newline stripped) and its self-signed
+certificate (the server's only trust root for that URL) into `sealed-secret.yaml`, applies it and waits for the token
+to unseal. Same secret-first order, then both names in `secretEnv` and `MAAR_AI_BRIDGE_URL` in `env`. Rerun it after
+the bridge's token or certificate is regenerated, then restart the deployment.
 
 ## ghcr-secret
 
