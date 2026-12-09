@@ -1,0 +1,21 @@
+# blog-admin — comment moderation for marshallku.com (source: marshallku/blog crates/admin).
+#
+# Tier C: no `host`, so no tunnel Ingress. edge01 fronts the NodePort as
+# blog-admin.in.marshallku.dev behind the tailscale-only ACL (marshallku/edge).
+# It holds no secrets of its own: the operator signs in with the blog's Root
+# account and the backend token lives only in the browser's HttpOnly cookie.
+app: blog-admin
+
+surfaces:
+  web:
+    image: ghcr.io/marshallku/blog-admin:latest
+    port: 8080
+    nodePort: 30820
+    healthPath: /healthz
+    env:
+      # blog-backend on app01, over the LAN rather than the public api host.
+      - name: BLOG_API_URL
+        value: http://10.20.0.21:48312
+    resources:
+      requests: { cpu: 5m, memory: 16Mi }
+      limits: { memory: 64Mi }
