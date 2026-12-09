@@ -1,6 +1,6 @@
 services:
     couchdb:
-        image: couchdb:3.5.2.1
+        image: couchdb:3.5.3
         restart: always
         container_name: couchdb
         ports:

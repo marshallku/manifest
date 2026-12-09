@@ -11,7 +11,7 @@ x-telemetry: &telemetry
 
 services:
     clickhouse:
-        image: clickhouse/clickhouse-server:25.8.33.6
+        image: clickhouse/clickhouse-server:26.8.59.11
         container_name: clickhouse
         restart: unless-stopped
         environment:

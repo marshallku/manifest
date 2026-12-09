@@ -18,14 +18,14 @@ spec:
         spec:
             initContainers:
                 - name: init-chown
-                  image: busybox:1.37
+                  image: busybox:1.38
                   command: ["sh", "-c", "chown -R 10001:10001 /loki"]
                   volumeMounts:
                       - name: data
                         mountPath: /loki
             containers:
                 - name: loki
-                  image: grafana/loki:3.7.9
+                  image: grafana/loki:3.7.11
                   args:
                       - -config.file=/etc/loki/loki-config.yaml
                   ports:

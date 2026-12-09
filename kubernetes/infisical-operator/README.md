@@ -2,7 +2,7 @@
 
 Kubernetes operator that reconciles `InfisicalSecret` (and related) CRs into native `Secret` resources by pulling values from the Infisical instance in `kubernetes/infisical/`.
 
-Rendered from `infisical-helm-charts/secrets-operator` chart `v0.10.33` with these overrides:
+Rendered from `infisical-helm-charts/secrets-operator` chart `v0.11.21` with these overrides:
 
 - `hostAPI=http://infisical.infisical.svc.cluster.local:8080/api` — points the operator at the in-cluster Infisical instead of `app.infisical.com`.
 - `scopedNamespaces=[maji-dev, irang-dev]` + `scopedRBAC=true` — the operator only watches and writes into those two namespaces. The manager runs with a namespaced `Role` in each, not a `ClusterRole`, so it cannot mutate Secrets anywhere else. To extend coverage to another namespace, add it to `scopedNamespaces` and re-render.
@@ -16,10 +16,15 @@ infisical-operator/
 │   ├── infisicalsecret-crd.yaml         # the one we use
 │   ├── infisicalpushsecret-crd.yaml
 │   ├── infisicaldynamicsecret-crd.yaml
+│   ├── infisicaldynamicsecretlease-crd.yaml
+│   ├── infisicalstaticsecret-crd.yaml
+│   ├── infisicalstaticsecretpush-crd.yaml
+│   ├── infisicalauth-crd.yaml
+│   ├── infisicalconnection-crd.yaml
 │   └── clustergenerator-crd.yaml
 ├── rbac/
 │   ├── serviceaccount.yaml
-│   ├── manager-rbac.yaml                # Role + RoleBinding scoped to maji-dev (scopedRBAC)
+│   ├── manager-rbac.yaml                # Role + RoleBinding per scoped namespace (scopedRBAC)
 │   ├── leader-election-rbac.yaml
 │   ├── metrics-auth-rbac.yaml           # ClusterRole — only for /metrics endpoint authn, no secret access
 │   └── metrics-reader-rbac.yaml

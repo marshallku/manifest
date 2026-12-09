@@ -20,7 +20,7 @@ spec:
                 runAsUser: 472
             initContainers:
                 - name: init-chown
-                  image: busybox:1.37
+                  image: busybox:1.38
                   command: ["sh", "-c", "chown -R 472:472 /var/lib/grafana"]
                   securityContext:
                       runAsUser: 0
@@ -29,7 +29,7 @@ spec:
                         mountPath: /var/lib/grafana
             containers:
                 - name: grafana
-                  image: grafana/grafana:13.3.0
+                  image: grafana/grafana:13.4.0
                   ports:
                       - name: http
                         containerPort: 3000

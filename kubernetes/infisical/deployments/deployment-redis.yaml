@@ -27,7 +27,7 @@ spec:
         fsGroup: 999
       initContainers:
         - name: init-chown
-          image: busybox:1.37
+          image: busybox:1.38
           command: ["sh", "-c", "chown -R 999:999 /data"]
           volumeMounts:
             - name: data

@@ -16,7 +16,7 @@ any surface with a `host`.
 | `namespace.yaml` | the `cloudflare-tunnel` namespace |
 | `secret.yaml.example` | template for the Cloudflare credentials (account_id / tunnel_name / api_token) |
 | `sealed-secret.yaml` | the sealed credentials, safe to commit (decrypted in-cluster by sealed-secrets) |
-| `argocd-application.yaml` | ArgoCD app that installs the controller Helm chart (`helm.strrl.dev`, pinned `0.0.24`) |
+| `argocd-application.yaml` | ArgoCD app that installs the controller Helm chart (`helm.strrl.dev`, pinned `0.1.0`, cloudflared image pinned to upstream) |
 
 ## Cloudflare API token
 

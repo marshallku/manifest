@@ -7,10 +7,10 @@ metadata:
   namespace: infisical-operator
   labels:
     control-plane: controller-manager
-    helm.sh/chart: secrets-operator-v0.10.33
+    helm.sh/chart: secrets-operator-v0.11.21
     app.kubernetes.io/name: secrets-operator
     app.kubernetes.io/instance: infisical-secrets-operator
-    app.kubernetes.io/version: "v0.10.33"
+    app.kubernetes.io/version: "v0.11.21"
     app.kubernetes.io/managed-by: Helm
 spec:
   replicas: 1
@@ -43,7 +43,11 @@ spec:
           value: "http://infisical.infisical.svc.cluster.local:8080/api"
         - name: INFISICAL_LOG_WRITER
           value: "stderr"
-        image: infisical/kubernetes-operator:v0.10.33
+        - name: OPERATOR_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        image: infisical/kubernetes-operator:v0.11.21
         livenessProbe:
           httpGet:
             path: /healthz

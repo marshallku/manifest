@@ -28,7 +28,7 @@ spec:
         kubernetes.io/os: linux
       containers:
         - name: infisical
-          image: infisical/infisical:v0.159.25
+          image: infisical/infisical:v0.167.23
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

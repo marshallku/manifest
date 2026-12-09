@@ -33,7 +33,7 @@ services:
             - /mnt/hdd/data/dongjoo.me/db2:/var/lib/mysql
 
     wordpress:
-        image: wordpress:7.1.4-php8.5-apache
+        image: wordpress:7.2.0-php8.5-apache
         container_name: dongjoome-wordpress
         # The container search domain is `marshallku.dev`, which has a public
         # `*` record, so an AAAA lookup for a bare service name like `mysql`
@@ -74,7 +74,7 @@ services:
             - /mnt/hdd/data/dorp:/var/www/html/wp-content/themes/dorp
 
     remark:
-        image: umputun/remark42:v1.18.0
+        image: umputun/remark42:v1.19.0
         container_name: remark42
         # The container search domain is `marshallku.dev`, which has a public
         # `*` record, so an AAAA lookup for a bare service name like `mysql`

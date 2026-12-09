@@ -38,7 +38,7 @@ spec:
             - :8080
             - --listen-metrics-addr
             - :8081
-          image: docker.io/bitnami/sealed-secrets-controller:0.36.1
+          image: docker.io/bitnami/sealed-secrets-controller:0.41.2
           imagePullPolicy: IfNotPresent
           env:
           ports:

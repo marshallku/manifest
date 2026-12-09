@@ -7,10 +7,10 @@ metadata:
   namespace: infisical-operator
   labels:
     control-plane: controller-manager
-    helm.sh/chart: secrets-operator-v0.10.33
+    helm.sh/chart: secrets-operator-v0.11.21
     app.kubernetes.io/name: secrets-operator
     app.kubernetes.io/instance: infisical-secrets-operator
-    app.kubernetes.io/version: "v0.10.33"
+    app.kubernetes.io/version: "v0.11.21"
     app.kubernetes.io/managed-by: Helm
 spec:
   type: ClusterIP

@@ -19,14 +19,14 @@ spec:
             serviceAccountName: prometheus
             initContainers:
                 - name: init-chown
-                  image: busybox:1.37
+                  image: busybox:1.38
                   command: ["sh", "-c", "chown -R 65534:65534 /prometheus"]
                   volumeMounts:
                       - name: data
                         mountPath: /prometheus
             containers:
                 - name: prometheus
-                  image: prom/prometheus:v3.15.1
+                  image: prom/prometheus:v3.16.0
                   args:
                       - --config.file=/etc/prometheus/prometheus.yml
                       - --storage.tsdb.path=/prometheus
