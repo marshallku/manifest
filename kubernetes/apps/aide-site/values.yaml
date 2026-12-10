@@ -9,7 +9,7 @@ imagePullSecret: ""
 
 surfaces:
   web:
-    image: ghcr.io/marshallku/aide-site:a8f394433ffd52cd7b494be96113883072c62b65
+    image: ghcr.io/marshallku/aide-site:927ce589dba21ca4dca531fa6fd13fc665f554e0
     port: 8080
     host: aide.marshallku.dev
     healthPath: /healthz
