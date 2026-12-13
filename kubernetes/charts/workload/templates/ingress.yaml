@@ -17,7 +17,8 @@ metadata:
 spec:
   ingressClassName: {{ $root.Values.ingressClassName }}
   rules:
-    - host: {{ $surface.host | quote }}
+    {{- range $host := prepend ($surface.extraHosts | default list) $surface.host }}
+    - host: {{ $host | quote }}
       http:
         paths:
           - path: /
@@ -27,5 +28,6 @@ spec:
                 name: {{ $root.Values.app }}-{{ $name }}
                 port:
                   number: {{ $surface.port }}
+    {{- end }}
 {{- end }}
 {{- end }}

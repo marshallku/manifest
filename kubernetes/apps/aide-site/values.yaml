@@ -11,7 +11,10 @@ surfaces:
   web:
     image: ghcr.io/marshallku/aide-site:cb8d167c7ed2b0c36a0cfd002f9b47a23ecaa4ea
     port: 8080
-    host: aide.marshallku.dev
+    host: lever.marshallku.dev
+    # The old domain stays forever: nginx 301s it to lever, except the iPhone app's
+    # apple-app-site-association, which shipped builds read from this host.
+    extraHosts: [aide.marshallku.dev]
     healthPath: /healthz
     resources:
       requests: { cpu: 10m, memory: 16Mi }

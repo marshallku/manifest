@@ -102,6 +102,8 @@ database:
 - `app` and every surface's `image` + `port` are **required** (chart fails fast otherwise).
 - `namespace` defaults to `app`; the managed secret defaults to `<app>-secret`.
 - A surface **without** `host` stays cluster-internal (worker/api-private).
+- `extraHosts` adds more public hosts to a surface's Ingress, each with its own tunnel route + DNS
+  (an app that moved domains keeps the old one; the app itself decides whether to redirect it).
 - `secretEnv` keys are pulled from the managed secret via `secretKeyRef`.
 - `volumes` mount existing PVCs (`name`, `claimName`, `mountPath` all required); the chart never creates storage.
 - `database.tier: dedicated` is the reserved escape hatch (future CloudNativePG);

@@ -34,6 +34,8 @@ surfaces: {}
   #   image: ghcr.io/marshallku/example-web:latest   # required
   #   port: 3000                                      # required
   #   host: example.marshallku.dev                    # optional -> public Ingress
+  #   extraHosts: [old.marshallku.dev]                # optional; more public hosts on the same
+  #                                                   #   Ingress (a renamed app's old domain)
   #   nodePort: 30800                                 # optional -> NodePort instead,
   #                                                   #   for a tier C service fronted by edge01
   #   replicas: 1
