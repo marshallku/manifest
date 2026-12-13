@@ -9,7 +9,7 @@ imagePullSecret: ""
 
 surfaces:
   web:
-    image: ghcr.io/marshallku/aide-site:cb8d167c7ed2b0c36a0cfd002f9b47a23ecaa4ea
+    image: ghcr.io/marshallku/aide-site:a09b8585c8ed3b5493f1274d1e7859cc35f10d52
     port: 8080
     host: lever.marshallku.dev
     # The old domain stays forever: nginx 301s it to lever, except the iPhone app's
