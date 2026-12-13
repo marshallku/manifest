@@ -12,7 +12,10 @@ surfaces:
     image: ghcr.io/marshallku/aide-server:relay-3a720bd
     args: [push-relay]
     port: 8080
-    host: aide-push.marshallku.dev
+    host: lever-push.marshallku.dev
+    # Installs from before the rename post to the old host, and a POST can't follow a redirect,
+    # so both hosts reach the same relay.
+    extraHosts: [aide-push.marshallku.dev]
     healthPath: /healthz
     env:
       - name: AIDE_ADDR
