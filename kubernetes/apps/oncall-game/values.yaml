@@ -1,0 +1,17 @@
+# oncall-game — on-call incident response simulation game (https://github.com/marshallku/oncall-game).
+#
+# A static Vite build served by nginx-unprivileged on 8080; no server state, no secrets. The repository and
+# its GHCR package are private, hence ghcr-secret (../../service/oncall-game/, sealed, applied by hand once).
+# The repo's deploy workflow pushes ghcr.io/marshallku/oncall-game:<sha> and rewrites the tag below
+# (MANIFEST_REPO_TOKEN).
+app: oncall-game
+
+surfaces:
+  web:
+    image: ghcr.io/marshallku/oncall-game:d65ce2ca867179636fc111c92fc2be6d0be6916a
+    port: 8080
+    host: oncall-game.marshallku.dev
+    healthPath: /healthz
+    resources:
+      requests: { cpu: 10m, memory: 16Mi }
+      limits: { memory: 64Mi }
