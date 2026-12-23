@@ -38,7 +38,7 @@ spec:
               mountPath: /var/lib/postgresql/data
       containers:
         - name: postgres
-          image: postgres:16-alpine
+          image: postgres:16.16-alpine
           ports:
             - name: postgres
               containerPort: 5432

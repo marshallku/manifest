@@ -412,7 +412,7 @@ spec:
                   optional: true
             - name: KUBECACHEDIR
               value: /tmp/kubecache
-          image: quay.io/argoproj/argocd:v3.6.4
+          image: quay.io/argoproj/argocd:v3.6.7
           imagePullPolicy: Always
           name: argocd-application-controller
           ports:

@@ -68,7 +68,7 @@ services:
             - /var/lib/homelab/nextcloud/redis:/data
 
     app:
-        image: nextcloud:35.0.3-apache
+        image: nextcloud:35.0.4-apache
         container_name: nextcloud_app
         restart: unless-stopped
         ports:

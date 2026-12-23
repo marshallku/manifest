@@ -34,7 +34,7 @@ spec:
               mountPath: /data
       containers:
         - name: redis
-          image: redis:7-alpine
+          image: redis:7.4.12-alpine
           args:
             - --save
             - "60"
