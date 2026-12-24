@@ -19,7 +19,7 @@ surfaces:
       # Its token and pinned certificate are sealed by ../../service/maar/seal-bridge.sh.
       - name: MAAR_AI_BRIDGE_URL
         value: https://10.10.0.50:8941
-    secretEnv: [DATABASE_URL, MAAR_ADMIN_TOKEN, MAAR_AI_BRIDGE_TOKEN, MAAR_AI_BRIDGE_CERT]
+    secretEnv: [DATABASE_URL, MAAR_ADMIN_TOKEN, MAAR_AI_BRIDGE_TOKEN, MAAR_AI_BRIDGE_CERT, MAAR_APNS_KEY, MAAR_APNS_KEY_ID, MAAR_APNS_TEAM_ID]
     resources:
       requests: { cpu: 10m, memory: 32Mi }
       limits: { memory: 128Mi }
