@@ -1,0 +1,62 @@
+# Credentials come from .env as {FRIGATE_*}; never write one here, this repo is public.
+version: 0.18-0
+
+# Set to true once FRIGATE_MQTT_USER and FRIGATE_MQTT_PASSWORD are in .env.
+mqtt:
+    enabled: false
+    host: 10.10.0.70
+    port: 1883
+    user: "{FRIGATE_MQTT_USER}"
+    password: "{FRIGATE_MQTT_PASSWORD}"
+
+# Home Assistant refuses Frigate's self-signed certificate.
+tls:
+    enabled: false
+
+# Home Assistant already gets person detection from the camera itself.
+# Frigate still decodes the SD stream at this size for motion on the timeline.
+detect:
+    enabled: false
+    width: 640
+    height: 360
+    fps: 5
+
+record:
+    enabled: true
+    continuous:
+        days: 14
+
+ffmpeg:
+    output_args:
+        # Video is copied. Audio is re-encoded to AAC because MP4 cannot hold the G.711
+        # sound Tapo cameras send. preset-record-generic records without sound.
+        record: preset-record-generic-audio-aac
+
+# Its default mode only shows cameras with detected objects, so it would stay blank.
+birdseye:
+    enabled: false
+
+# go2rtc holds the only connection to each camera stream; recording, motion, the web
+# UI and Home Assistant all read from it.
+go2rtc:
+    rtsp:
+        username: "{FRIGATE_RESTREAM_USER}"
+        password: "{FRIGATE_RESTREAM_PASSWORD}"
+    streams:
+        living_room:
+            - rtsp://{FRIGATE_TAPO_USER}:{FRIGATE_TAPO_PASSWORD}@10.40.0.10:554/stream1
+        living_room_sub:
+            - rtsp://{FRIGATE_TAPO_USER}:{FRIGATE_TAPO_PASSWORD}@10.40.0.10:554/stream2
+
+cameras:
+    living_room:
+        ffmpeg:
+            inputs:
+                - path: rtsp://127.0.0.1:8554/living_room
+                  input_args: preset-rtsp-restream
+                  roles:
+                      - record
+                - path: rtsp://127.0.0.1:8554/living_room_sub
+                  input_args: preset-rtsp-restream
+                  roles:
+                      - detect

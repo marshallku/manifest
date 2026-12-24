@@ -1,0 +1,52 @@
+# Frigate — camera recording (host: storage01). Recording only; object
+# detection is off in config.yml.
+#
+#   /config         -> NVMe  (SQLite DB, JWT secret — small random writes)
+#   /media/frigate  -> /mnt/cctv, a dedicated disk on pve02's `vault` HDD
+#
+# Recordings must not go to `tank`: it is DM-SMR and replicated nightly, and
+# this is a constant stream of data that is thrown away after two weeks.
+
+services:
+    frigate:
+        image: ghcr.io/blakeblackshear/frigate:0.18.4
+        container_name: frigate
+        restart: unless-stopped
+        stop_grace_period: 30s
+        # Upstream formula: 50 MB + 25 frames x (0.6 MB per 640x360 camera + 3.2 MB
+        # headroom). Four cameras need 190 MB; 256 MB covers eight.
+        shm_size: 256mb
+        ports:
+            # Authenticated UI and API. Port 5000 is the same API with no login, so
+            # it stays unpublished.
+            - "8971:8971"
+            # RTSP restream for Home Assistant's live view, behind
+            # FRIGATE_RESTREAM_USER / FRIGATE_RESTREAM_PASSWORD.
+            - "8554:8554"
+        environment:
+            - TZ=Asia/Seoul
+            - FRIGATE_TAPO_USER=${FRIGATE_TAPO_USER:?set it in .env}
+            - FRIGATE_TAPO_PASSWORD=${FRIGATE_TAPO_PASSWORD:?set it in .env}
+            # go2rtc serves the restream without a login if the username is empty.
+            - FRIGATE_RESTREAM_USER=${FRIGATE_RESTREAM_USER:?set it in .env}
+            - FRIGATE_RESTREAM_PASSWORD=${FRIGATE_RESTREAM_PASSWORD:?set it in .env}
+            # Non-empty even when MQTT is off: the image's init drops empty variables,
+            # and Frigate will not start if a placeholder in config.yml is undefined.
+            - FRIGATE_MQTT_USER=${FRIGATE_MQTT_USER:-unset}
+            - FRIGATE_MQTT_PASSWORD=${FRIGATE_MQTT_PASSWORD:-unset}
+        volumes:
+            - /var/lib/homelab/frigate:/config
+            # Read-only: git is the source of truth, so saving settings in the web UI
+            # fails instead of leaving the checkout dirty.
+            - ./config.yml:/config/config.yml:ro
+            # `frigate/` exists only on the mounted disk. If /mnt/cctv is not mounted
+            # the container refuses to start rather than filling the root disk.
+            - type: bind
+              source: /mnt/cctv/frigate
+              target: /media/frigate
+              bind:
+                  create_host_path: false
+            - type: tmpfs
+              target: /tmp/cache
+              tmpfs:
+                  size: 1000000000

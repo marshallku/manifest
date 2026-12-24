@@ -74,6 +74,7 @@ files   /mnt/files   virtiofs  defaults,nofail  0 0
 | `jellyfin` | 8096 | Library read-only from `/mnt/media`. CPU transcoding. |
 | `immich` | 2283 | iPhone photo backup. Thumbnails/transcodes forced onto NVMe. |
 | `nextcloud` | 8080 | Migrated off prd01. Public at `cloud.marshallku.dev`. |
+| `frigate` | 8971, 8554 | Camera recording, 14 days. Writes to `/mnt/cctv`, its own `vault` disk, not `tank`. |
 
 Immich rather than Nextcloud for phone photo backup: they overlap, but Immich's
 iOS background upload is the part that actually has to work unattended, and it
