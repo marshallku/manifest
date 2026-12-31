@@ -69,11 +69,10 @@ sudo install -d -o 65532 -g 65532 -m 0750 /var/lib/k3s-data/dash
 
 ## Home Assistant token
 
-`HA_TOKEN` is a long-lived token of a dedicated **non-admin** Home Assistant
-user. Until it exists, `tokens.env` holds a placeholder and `dash.v2.yaml` points
-the `home` source at a closed loopback port, so that dash does not trip Home
-Assistant's failed-login alerts. To connect it, put the token in `tokens.env`,
-set the real `url` (noted beside it) in `dash.v2.yaml`, and reseal.
+`HA_TOKEN` is a long-lived Home Assistant token. dash only calls the services
+listed under the source's `allow`, but the token itself carries every right of
+the user who made it, so prefer one made by a dedicated **non-admin** user. To
+replace it, edit `tokens.env` and reseal.
 
 ## Rolling back to v1
 
