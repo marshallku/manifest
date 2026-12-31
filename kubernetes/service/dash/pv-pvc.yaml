@@ -1,4 +1,4 @@
-# dash data: SQLite with dashboards, sessions, statuses and the action log.
+# dash data: SQLite with boards, sessions, connections and news, and the map.
 # Static hostPath PV with Retain, like life-wiki, so an ArgoCD prune cannot
 # delete it. The image runs as 65532 and hostPath ignores fsGroup, so the
 # directory has to be chowned once by hand (see README.md).

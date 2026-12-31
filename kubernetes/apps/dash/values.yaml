@@ -1,14 +1,11 @@
-# dash — the homelab dashboard (https://github.com/marshallku/dash).
+# dash — the family's home screen (https://github.com/marshallku/dash).
 #
-# Tier C. The rendered page is an inventory of internal hosts, ports and
-# operational notes, so it must not go out over the tunnel: no `host`, a
-# NodePort instead, and one nginx server block on edge01 under
-# `dash.in.marshallku.dev`.
+# Tier C. It shows where people are and a living-room camera, so it must not go
+# out over the tunnel: no `host`, a NodePort instead, and one nginx server block
+# on edge01 under `dash.in.marshallku.dev`.
 #
-# The binary itself knows nothing about this homelab — every fact arrives at
-# runtime as DASH_CONFIG_YAML, which is why that repo can be public while this
-# deployment is not. The config lives only in the SealedSecret next to this
-# file (kubernetes/service/dash/) and on the author's machine.
+# Every fact about this home arrives at runtime as DASH_CONFIG_YAML, which lives
+# only in the SealedSecret (kubernetes/service/dash/) and on the author's machine.
 app: dash
 
 surfaces:
@@ -32,10 +29,12 @@ surfaces:
       - DASH_CONFIG_YAML
       # Referenced from dash.yaml as ${...}; an unset one aborts startup
       # rather than sending a blank Authorization header.
-      - STATUS_TOKEN
       - INFLUX_TOKEN
       - HA_TOKEN
       - PUSH_N8N_TOKEN
+      # Seals the accounts the family connects (photos, calendars). Losing it
+      # means connecting them again.
+      - DASH_SECRET_KEY
       - DASH_TOKEN_DAD
       - DASH_TOKEN_MOM
       - DASH_TOKEN_TABLET
@@ -45,4 +44,4 @@ surfaces:
         mountPath: /data
     resources:
       requests: { cpu: 10m, memory: 24Mi }
-      limits: { memory: 96Mi }
+      limits: { memory: 160Mi }

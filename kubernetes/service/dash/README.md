@@ -26,8 +26,10 @@ This is where the deployment's private half lives. The
 binary declares no hosts, ports or services — so this sealed blob and the
 author's working copy are the only places the homelab's inventory exists.
 
-The other keys are the `${...}` references inside that config: `STATUS_TOKEN`,
-`INFLUX_TOKEN`, `HA_TOKEN`, `PUSH_N8N_TOKEN` and one `DASH_TOKEN_*` per person.
+The other keys are the `${...}` references inside that config, `INFLUX_TOKEN`,
+`HA_TOKEN`, `PUSH_N8N_TOKEN` and one `DASH_TOKEN_*` per person, plus
+`DASH_SECRET_KEY` (64 hex digits), which seals the accounts the family connects
+in the app. Keep that one: without it every connection has to be made again.
 The ones dash itself issues are kept in `~/.config/dash/tokens.env` on the
 author's machine. dash refuses to start if one is missing rather than sending a blank
 credential and collecting a 401.
@@ -35,7 +37,7 @@ credential and collecting a 401.
 ## Resealing
 
 Editing the config means resealing the whole secret — there is no partial
-update. Working copy: `~/dev/dash/dash.v2.yaml` (gitignored there).
+update. Working copy: `~/.config/dash/family.yaml`.
 
 ```sh
 cert=$(mktemp)
@@ -43,8 +45,7 @@ kubectl -n kube-system get secret -l sealedsecrets.bitnami.com/sealed-secrets-ke
   -o jsonpath='{.items[0].data.tls\.crt}' | base64 -d > "$cert"
 
 kubectl create secret generic dash-secret -n dash \
-  --from-file=DASH_CONFIG_YAML="$HOME/dev/dash/dash.v2.yaml" \
-  --from-literal=STATUS_TOKEN=... \
+  --from-file=DASH_CONFIG_YAML="$HOME/.config/dash/family.yaml" \
   --from-literal=INFLUX_TOKEN=... \
   $(sed 's/^/--from-literal=/' "$HOME/.config/dash/tokens.env") \
   --dry-run=client -o yaml \
@@ -60,7 +61,7 @@ kubectl -n dash rollout restart deployment/dash-web
 
 ## Data volume
 
-`pv-pvc.yaml` holds the SQLite file. The image runs as uid 65532 and hostPath
+`pv-pvc.yaml` holds the SQLite file and the map. The image runs as uid 65532 and hostPath
 volumes ignore `fsGroup`, so create the directory on k3s01 first:
 
 ```sh
@@ -74,11 +75,16 @@ listed under the source's `allow`, but the token itself carries every right of
 the user who made it, so prefer one made by a dedicated **non-admin** user. To
 replace it, edit `tokens.env` and reseal.
 
-## Rolling back to v1
+## Map
 
-v1 reads a different config. Restore the previous `sealed-secret.yaml` and
-`values.yaml`, and pin the image to `ghcr.io/marshallku/dash:2`, the last v1
-build, instead of `:latest`.
+`region.pmtiles` on the same volume is the map of the capital area, 36 MB, made as
+`docs/MAP.md` in the dash repo says. Without it the screen uses words.
+
+## Rolling back to v2
+
+v2 kept its data in `dash.db`; this version writes `family.db` beside it and
+never opens the old file. Restore the previous `sealed-secret.yaml` and
+`values.yaml` and pin the image to `ghcr.io/marshallku/dash:4`, the last v2 build.
 
 ## ghcr-secret
 
