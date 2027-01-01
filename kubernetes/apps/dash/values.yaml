@@ -43,6 +43,10 @@ surfaces:
       - GOOGLE_CLIENT_ID
       - GOOGLE_CLIENT_SECRET
       - GOOGLE_REFRESH_TOKEN
+      # The Discord bot, and the llm-bridge on the Mac mini that it thinks with.
+      - DISCORD_BOT_TOKEN
+      - LLM_BRIDGE_TOKEN
+      - LLM_BRIDGE_CERT
     volumes:
       - name: data
         claimName: dash-data

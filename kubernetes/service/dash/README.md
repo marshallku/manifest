@@ -39,7 +39,8 @@ credential and collecting a 401.
 ## Resealing
 
 Working copy: `~/.config/dash/family.yaml`. [`reseal.sh`](./reseal.sh) seals it, and the keys
-of `tokens.env` it is given, and leaves every other key as it is:
+of `tokens.env` it is given, and leaves every other key as it is. `LLM_BRIDGE_TOKEN` and
+`LLM_BRIDGE_CERT` are read from `~/.config/llm-bridge` on the Mac mini:
 
 ```sh
 bash kubernetes/service/dash/reseal.sh                # the config only
