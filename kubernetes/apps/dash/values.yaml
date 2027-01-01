@@ -36,6 +36,7 @@ surfaces:
       # means connecting them again.
       - DASH_SECRET_KEY
       - DASH_TOKEN_DAD
+      - DASH_PIN_DAD
       - DASH_TOKEN_MOM
       - DASH_TOKEN_TABLET
     volumes:

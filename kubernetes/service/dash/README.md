@@ -27,7 +27,8 @@ binary declares no hosts, ports or services — so this sealed blob and the
 author's working copy are the only places the homelab's inventory exists.
 
 The other keys are the `${...}` references inside that config, `INFLUX_TOKEN`,
-`HA_TOKEN`, `PUSH_N8N_TOKEN` and one `DASH_TOKEN_*` per person, plus
+`HA_TOKEN`, `PUSH_N8N_TOKEN`, one `DASH_TOKEN_*` per person and `DASH_PIN_DAD`, the
+4 to 12 digits the owner types on a new device, plus
 `DASH_SECRET_KEY` (64 hex digits), which seals the accounts the family connects
 in the app. Keep that one: without it every connection has to be made again.
 The ones dash itself issues are kept in `~/.config/dash/tokens.env` on the
@@ -36,13 +37,33 @@ credential and collecting a 401.
 
 ## Resealing
 
-Editing the config means resealing the whole secret — there is no partial
-update. Working copy: `~/.config/dash/family.yaml`.
+Working copy: `~/.config/dash/family.yaml`. To change only the config or the PIN,
+merge those keys and leave the others sealed as they are:
+
+```sh
+set -o pipefail
+cert=$(mktemp)
+kubectl -n kube-system get secret -l sealedsecrets.bitnami.com/sealed-secrets-key \
+  --sort-by=.metadata.creationTimestamp \
+  -o jsonpath='{.items[-1:].data.tls\.crt}' | base64 -d > "$cert"
+
+# Without this check a missing PIN would be sealed as an empty one.
+[ "$(grep -cE '^DASH_PIN_DAD=[0-9]{4,12}$' "$HOME/.config/dash/tokens.env")" = 1 ] &&
+kubectl create secret generic dash-secret -n dash \
+  --from-file=DASH_CONFIG_YAML="$HOME/.config/dash/family.yaml" \
+  --from-file=DASH_PIN_DAD=<(sed -n 's/^DASH_PIN_DAD=//p' "$HOME/.config/dash/tokens.env" | tr -d '\n') \
+  --dry-run=client -o yaml \
+  | kubeseal --cert "$cert" --format yaml \
+      --merge-into kubernetes/service/dash/sealed-secret.yaml
+```
+
+To reseal every key:
 
 ```sh
 cert=$(mktemp)
 kubectl -n kube-system get secret -l sealedsecrets.bitnami.com/sealed-secrets-key \
-  -o jsonpath='{.items[0].data.tls\.crt}' | base64 -d > "$cert"
+  --sort-by=.metadata.creationTimestamp \
+  -o jsonpath='{.items[-1:].data.tls\.crt}' | base64 -d > "$cert"
 
 kubectl create secret generic dash-secret -n dash \
   --from-file=DASH_CONFIG_YAML="$HOME/.config/dash/family.yaml" \
@@ -53,7 +74,9 @@ kubectl create secret generic dash-secret -n dash \
 ```
 
 Then commit, `kubectl apply -f`, and restart the deployment — the config is read
-once at startup:
+once at startup. A new `${...}` key also goes in `secretEnv` of the factory app's
+`values.yaml`; then apply the secret before the commit, because Argo CD starts a
+pod that needs the key as soon as it sees it:
 
 ```sh
 kubectl -n dash rollout restart deployment/dash-web
