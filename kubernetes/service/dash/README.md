@@ -28,7 +28,8 @@ author's working copy are the only places the homelab's inventory exists.
 
 The other keys are the `${...}` references inside that config, `INFLUX_TOKEN`,
 `HA_TOKEN`, `PUSH_N8N_TOKEN`, one `DASH_TOKEN_*` per person and `DASH_PIN_DAD`, the
-4 to 12 digits the owner types on a new device, plus
+4 to 12 digits the owner types on a new device, the three `GOOGLE_*` values of the
+account whose calendars the family uses (copied from life-assistant's login), plus
 `DASH_SECRET_KEY` (64 hex digits), which seals the accounts the family connects
 in the app. Keep that one: without it every connection has to be made again.
 The ones dash itself issues are kept in `~/.config/dash/tokens.env` on the
@@ -37,24 +38,12 @@ credential and collecting a 401.
 
 ## Resealing
 
-Working copy: `~/.config/dash/family.yaml`. To change only the config or the PIN,
-merge those keys and leave the others sealed as they are:
+Working copy: `~/.config/dash/family.yaml`. [`reseal.sh`](./reseal.sh) seals it, and the keys
+of `tokens.env` it is given, and leaves every other key as it is:
 
 ```sh
-set -o pipefail
-cert=$(mktemp)
-kubectl -n kube-system get secret -l sealedsecrets.bitnami.com/sealed-secrets-key \
-  --sort-by=.metadata.creationTimestamp \
-  -o jsonpath='{.items[-1:].data.tls\.crt}' | base64 -d > "$cert"
-
-# Without this check a missing PIN would be sealed as an empty one.
-[ "$(grep -cE '^DASH_PIN_DAD=[0-9]{4,12}$' "$HOME/.config/dash/tokens.env")" = 1 ] &&
-kubectl create secret generic dash-secret -n dash \
-  --from-file=DASH_CONFIG_YAML="$HOME/.config/dash/family.yaml" \
-  --from-file=DASH_PIN_DAD=<(sed -n 's/^DASH_PIN_DAD=//p' "$HOME/.config/dash/tokens.env" | tr -d '\n') \
-  --dry-run=client -o yaml \
-  | kubeseal --cert "$cert" --format yaml \
-      --merge-into kubernetes/service/dash/sealed-secret.yaml
+bash kubernetes/service/dash/reseal.sh                # the config only
+bash kubernetes/service/dash/reseal.sh DASH_PIN_DAD   # and the PIN
 ```
 
 To reseal every key:

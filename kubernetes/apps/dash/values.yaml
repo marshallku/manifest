@@ -39,6 +39,10 @@ surfaces:
       - DASH_PIN_DAD
       - DASH_TOKEN_MOM
       - DASH_TOKEN_TABLET
+      # The Google account whose calendars the family uses.
+      - GOOGLE_CLIENT_ID
+      - GOOGLE_CLIENT_SECRET
+      - GOOGLE_REFRESH_TOKEN
     volumes:
       - name: data
         claimName: dash-data
